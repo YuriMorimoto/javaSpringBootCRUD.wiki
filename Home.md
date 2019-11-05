@@ -262,6 +262,6 @@ public class MemberController {
 
 
 ## 11.Access
-<p>Launch browser.And access this URL.<br/>
+<p>Launch browser and access this URL.<br/>
 http://localhost:8080</p>
 
