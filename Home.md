@@ -261,5 +261,7 @@ public class MemberController {
 ![無題](https://user-images.githubusercontent.com/57121751/68184007-47de8280-ffe1-11e9-8965-b0d908d6763b.png)
 
 
-
+## 11.Access
+<p>Launch browser.And access this URL.<br/>
+http://localhost:8080</p>
 
