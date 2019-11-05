@@ -91,4 +91,162 @@ public class MemberService {
 }
 ```
 
+## 8.Controller class
 
+```Java
+@Controller
+@RequestMapping("/member")
+public class MemberController {
+
+	@Autowired
+	private MemberService memberService;
+
+	@GetMapping
+	public String index(Model model) {
+		List<Member> members = memberService.findAll();
+		model.addAttribute("members", members);
+		return "index";
+	}
+
+	@GetMapping("new")
+	public String newMember(Model model) {
+		return "new";
+	}
+
+	@GetMapping("{id}/edit")
+	public String edit(@PathVariable Integer id, Model model) {
+		Member member = memberService.findOne(id);
+		model.addAttribute("member", member);
+		return "edit";
+	}
+
+	@PostMapping
+	public String create(@ModelAttribute Member member) {
+		memberService.save(member);
+		return "redirect:/member";
+	}
+
+	@PostMapping("{id}/edit")
+	public String update(@PathVariable Integer id, @ModelAttribute Member member) {
+		member.setId(id);
+		memberService.save(member);
+		return "redirect:/member";
+	}
+
+	@PostMapping("{id}")
+	public String destroy(@PathVariable Integer id) {
+		memberService.delete(id);
+		return "redirect:/member";
+	}
+}
+```
+
+## 9.HTML
+<p>index.hml</p>
+
+```HTML
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="UTF-8">
+<title>Insert title here</title>
+</head>
+<body>
+	<h1>Member List</h1>
+
+	<table>
+		<thead>
+			<tr>
+				<th>ID</th>
+				<th>名前</th>
+				<th>年齢</th>
+				<th>住所</th>
+				<th></th>
+				<th></th>
+			</tr>
+		</thead>
+		<tbody>
+			<tr th:each="member : ${members}" th:object="${member}">
+				<td th:text="*{id}"></td>
+				<td th:text="*{name}"></td>
+				<td th:text="*{age}"></td>
+				<td th:text="*{address}"></td>
+				<td><a th:href="@{/member/{id}/edit(id=*{id})}">編集</a></td>
+				<td>
+					<form th:action="@{/member/{id}(id=*{id})}" th:method="post">
+						<input type="submit" value="削除" />
+					</form>
+				</td>
+			</tr>
+		</tbody>
+	</table>
+
+	<a href="/member/new">新規作成</a>
+
+</body>
+</html>
+```
+
+<p>new.html</p>
+
+```HTML
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="UTF-8">
+<title>Insert title here</title>
+</head>
+<body>
+	<h1>New Member</h1>
+	<form th:action="@{/member}" th:method="post">
+		<p>
+			名前<input type="text" name="name" />
+		</p>
+		<p>
+			年齢<input type="text" name="age" />
+		</p>
+		<p>
+			住所<input type="text" name="address" />
+		</p>
+		<input type="submit" value="作成" />
+	</form>
+
+	<a href="/member">一覧画面へ</a>
+
+</body>
+</html>
+```
+
+<p>edit.html</p>
+
+```HTML
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="UTF-8">
+<title>Insert title here</title>
+</head>
+<body>
+
+	<h1>Editing Member</h1>
+	<form th:action="@{/member/{id}/edit(id=*{id})}" th:method="post"
+		th:object="${member}">
+		<p>
+			名前<input type="text" th:field="*{name}" />
+		</p>
+		<p>
+			年齢<input type="text" th:field="*{age}" />
+		</p>
+		<p>
+			住所<input type="text" th:field="*{address}" />
+		</p>
+		<p>
+		<button type="submit">更新</button>
+		</p>
+	</form>
+
+	<a href="/member">一覧画面へ</a>
+
+</body>
+</html>
+```
