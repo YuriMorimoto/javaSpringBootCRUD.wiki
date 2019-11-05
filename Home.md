@@ -15,6 +15,11 @@
 
 ![無題](https://user-images.githubusercontent.com/57121751/68183484-f08be280-ffdf-11e9-82ce-6b19f434f1ac.png)
 
+### directory
+
+![無題](https://user-images.githubusercontent.com/57121751/68184227-d3f0aa00-ffe1-11e9-9117-85dabf15f28e.png)
+
+
 ## 4.DB connect
 <p>application.properties</p>
 
